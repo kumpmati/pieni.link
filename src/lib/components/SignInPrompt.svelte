@@ -8,7 +8,7 @@
 <Card variant="elevated" style="display:flex; align-items:center; gap: 1rem; padding: 1rem;">
 	<LucideChartArea style="width: 1.5rem; height: 1.5rem; color: var(--m3c-primary);" />
 
-	<p>Sign In to view analytics</p>
+	<p>Sign In to shorten links</p>
 
 	<Button variant="outlined" onclick={() => authClient.signIn.social({ provider: 'google' })}>
 		<img src={googleSvg} alt="" />

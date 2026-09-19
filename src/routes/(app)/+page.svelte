@@ -4,7 +4,7 @@
 	import LucideChevronDown from '~icons/lucide/chevron-down';
 	import { Button, Card } from 'm3-svelte';
 	import { getCurrentUser } from '$lib/queries/user.remote';
-	import AnalyticsSignInPrompt from '$lib/components/AnalyticsSignInPrompt.svelte';
+	import SignInPrompt from '$lib/components/SignInPrompt.svelte';
 	import Logo from '$lib/components/Logo.svelte';
 	import UserButton from '$lib/components/UserButton.svelte';
 	import AnalyticsGrid from './AnalyticsGrid.svelte';
@@ -41,16 +41,18 @@
 </svelte:head>
 
 <Main>
-	<div class="heading">
-		<Logo />
-		<UserButton />
-	</div>
+	{#if user}
+		<div class="heading">
+			<Logo />
+			<UserButton />
+		</div>
 
-	<LinkShortenerForm />
+		<LinkShortenerForm />
+	{/if}
 
 	<div>
 		{#if !user}
-			<AnalyticsSignInPrompt />
+			<SignInPrompt />
 		{:else}
 			<Collapsible bind:open={showAnalytics}>
 				{#snippet title()}
