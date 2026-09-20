@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { Button } from 'm3-svelte';
 	import type { Snippet } from 'svelte';
-	import { fly } from 'svelte/transition';
+	import { slide } from 'svelte/transition';
 	import LucideChevronDown from '~icons/lucide/chevron-down';
 
 	type Props = {
@@ -29,7 +29,7 @@
 	</div>
 
 	{#if open}
-		<div class="content" transition:fly={{ duration: 150, y: -5 }}>
+		<div class="content" transition:slide={{ duration: 250, axis: 'y' }}>
 			{@render children?.()}
 		</div>
 	{/if}
