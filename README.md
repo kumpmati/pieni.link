@@ -1,68 +1,54 @@
-# <img src="static/favicon.png" width="32" height="32" /> Pieni
+# sv
 
-> A modern, minimal URL shortener
+Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
 
-## Yet another URL shortener
+## Creating a project
 
-Pieni.link is a simple sideproject, originally built to test out the development speed with the following stack: [SvelteKit](https://kit.svelte.dev/), [Drizzle ORM](https://orm.drizzle.team/), [Lucia](https://lucia-auth.com/) and [shadcn-svelte](https://www.shadcn-svelte.com/).
+If you're seeing this, you've probably already done this step. Congrats!
 
-The [pieni.link](https://pieni.link) website is hosted on [Netlify](https://app.netlify.com/), and uses [Neon](https://neon.tech/) for the PostgreSQL database.
-
-## Features
-
-- [x] URL shortener (give long URL, get short URL in return)
-  - [x] Custom URLs
-  - [x] Basic per-link usage tracking
-  - [ ] Password-protected links (TODO)
-  - [x] Temporary links
-
-## Deployment
-
-There are two ways to deploy Pieni yourself:
-
-### Using Docker
-
-- [x] A server or service that can run Docker (AWS / DigitalOcean / etc.)
-- [x] Google OAuth credentials
-
-1. Copy the contents of `.env.example` to a file called `.env`, then fill all the environment variables according to the comments in the file.
-2. Run `docker compose up --build -d`
-
-### Serverless
-
-You need the following:
-
-- [x] A service that supports hosting SvelteKit projects (Vercel / Netlify / AWS / etc.)
-- [x] An external PostgreSQL database (example: Neon)
-- [x] Google OAuth credentials
-
-TODO: netlify / vercel guide
-
-## Development
-
-Prerequisites:
-
-- Git
-- Node.js (`20` or above)
-- PostgreSQL (`15`)
-
-### Setup
-
-Install dependencies
-
-```bash
-npm install
+```sh
+# create a new project
+npx sv create my-app
 ```
 
-Copy the contents of `.env.example` to a file called `.env`, then fill all the environment variables according to the comments in the file.
+To recreate this project with the same configuration:
 
-```bash
-cp .env.example .env
+```sh
+# recreate this project
+pnpm dlx sv@1.4.0 create --template minimal --types ts --add prettier eslint sveltekit-adapter="adapter:cloudflare+cfTarget:workers" experimental="features:async,remoteFunctions" --install pnpm .
 ```
 
-Run the development server
+## Adding features
 
-```bash
+Add features to your project with `sv add`:
+
+```sh
+npx sv add
+```
+
+For example, to add Tailwind CSS:
+
+```sh
+npx sv add tailwindcss
+```
+
+## Developing
+
+Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+
+```sh
 npm run dev
-# navigate to http://localhost:5173
+
+# or start the server and open the app in a new browser tab
+npm run dev -- --open
 ```
+
+## Building
+
+To create a production version of your app:
+
+```sh
+npm run build
+```
+
+You can preview the production build with `npm run preview`.
