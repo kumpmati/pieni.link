@@ -19,6 +19,10 @@
 	});
 </script>
 
+<svelte:head>
+	<title>Redirecting...</title>
+</svelte:head>
+
 <main>
 	<h1>
 		<span class="small"> Redirecting to<span class="dots">...</span></span>
