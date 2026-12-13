@@ -2,3 +2,6 @@ onlyBuiltDependencies:
   - workerd
   - esbuild
 engineStrict: true
+allowBuilds:
+  esbuild: true
+  workerd: true

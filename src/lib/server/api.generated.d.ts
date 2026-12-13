@@ -4,93 +4,3187 @@
  */
 
 export interface paths {
-	'/api/v1/short_links/{slug}/visit': {
-		parameters: {
-			query?: never;
-			header?: never;
-			path?: never;
-			cookie?: never;
-		};
-		get?: never;
-		put?: never;
-		/** Visit short link */
-		post: {
-			parameters: {
-				query?: never;
-				header?: {
-					/** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
-					'Idempotency-Key'?: components['parameters']['IdempotencyKey'];
-				};
-				path: {
-					/** @description Short link slug */
-					slug: components['parameters']['Slug'];
-				};
-				cookie?: never;
-			};
-			requestBody?: never;
-			responses: {
-				/** @description Successful response */
-				200: {
-					headers: {
-						[name: string]: unknown;
-					};
-					content: {
-						'application/json': components['schemas']['ShortLinkResponse'];
-					};
-				};
-				404: components['responses']['NotFound'];
-			};
-		};
-		delete?: never;
-		options?: never;
-		head?: never;
-		patch?: never;
-		trace?: never;
-	};
+    "/api/v1/healthz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Liveness probe */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Process is alive */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HealthStatus"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/readyz": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Readiness check */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Ready to serve traffic */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["HealthStatus"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get list of supported OAuth2 providers */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Supported OAuth2 providers */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ProvidersResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Start OAuth2 flow using the given provider */
+        get: {
+            parameters: {
+                query?: {
+                    /**
+                     * @description Code to use to join an organisation upon auth completion.
+                     *     This is not needed or used when re-authenticating an existing user.
+                     */
+                    invite_code?: string;
+                    /**
+                     * @description URL to redirect to after OAuth2 is completed.
+                     *     Responds with 204 if left empty.
+                     */
+                    redirect_url?: string;
+                };
+                header?: never;
+                path: {
+                    provider: components["parameters"]["Provider"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OAuth2 authentication */
+                204: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                /** @description OAuth2 authentication + redirect */
+                307: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/{provider}/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Finish OAuth2 flow for the given provider */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    provider: components["parameters"]["Provider"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description OAuth2 authentication */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/auth/logout": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Sign out of current session */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Sign out */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Create organisation */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrganisationResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get organisation by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrganisationResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        /** Update organisation */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrganisationResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all users in organisation */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/roles/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all roles for user */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description User ID */
+                    userId: components["parameters"]["UserId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserRoleListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Remove all roles from user */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description User ID */
+                    userId: components["parameters"]["UserId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/roles/{roleId}/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all members with role */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/roles/{roleId}/users/{userId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Assign role to user */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                    /** @description User ID */
+                    userId: components["parameters"]["UserId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserRoleResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        /** Remove role from user */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                    /** @description User ID */
+                    userId: components["parameters"]["UserId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/roles": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all roles in organisation */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        /** Create role */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string;
+                        permissions: string[];
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                /** @description The organisation was not found */
+                404: components["responses"]["NotFound"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/roles/{roleId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get role by ID in organisation */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        /** Update role in organisation */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        description?: string;
+                        permissions: string[];
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["RoleResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        post?: never;
+        /** Delete role from organisation */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Role ID */
+                    roleId: components["parameters"]["RoleId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/invites": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all invites */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        /** Create invite */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        organisation_role_id: string;
+                        /** Format: date-time */
+                        expires_at: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteWithTokenResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/invites/{inviteId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get invite by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Invite ID */
+                    inviteId: components["parameters"]["InviteId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        /** Update invite */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Invite ID */
+                    inviteId: components["parameters"]["InviteId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        enabled: boolean;
+                        /** Format: date-time */
+                        expires_at: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        post?: never;
+        /** Delete invite */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Invite ID */
+                    inviteId: components["parameters"]["InviteId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/invites/{inviteId}/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate invite token */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Invite ID */
+                    inviteId: components["parameters"]["InviteId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["InviteWithTokenResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/invites/{inviteId}/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all users that joined by invite ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Invite ID */
+                    inviteId: components["parameters"]["InviteId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current user */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update current user */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        name: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["UserResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete current user */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/orgs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current user's organisations */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["OrganisationListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current user and session */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SessionAndUserResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/sessions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current user's sessions */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["SessionListResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Revoke all current user's sessions */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/sessions/{sessionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Revoke current user's session by ID */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Session ID */
+                    sessionId: components["parameters"]["SessionId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content?: never;
+                };
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all current user's accounts */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AccountListResponse"];
+                    };
+                };
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/accounts/{accountId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get current user's account by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Account ID */
+                    accountId: components["parameters"]["AccountId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["AccountResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        put?: never;
+        post?: never;
+        /** Unlink an account from the current user */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Account ID */
+                    accountId: components["parameters"]["AccountId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+                404: components["responses"]["NotFound"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/keys": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all API keys for current user */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path?: never;
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Create API key for current user */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path?: never;
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        description: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyWithCredentialsResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/keys/{keyId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get API key by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description API Key ID */
+                    keyId: components["parameters"]["KeyId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update API key by ID */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description API Key ID */
+                    keyId: components["parameters"]["KeyId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        description: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete API key by ID */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description API Key ID */
+                    keyId: components["parameters"]["KeyId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/keys/{keyId}/rotate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Rotate API key secret */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description API Key ID */
+                    keyId: components["parameters"]["KeyId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ApiKeyWithCredentialsResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/short_links/{slug}/visit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Visit short link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Short link slug */
+                    slug: components["parameters"]["Slug"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortLinkResponse"];
+                    };
+                };
+                404: components["responses"]["NotFound"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/short_links": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all short links in organisation */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortLinkListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Create short link */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        /** Format: uri */
+                        url: string;
+                        description?: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortLinkResponse"];
+                    };
+                };
+                400: components["responses"]["BadRequest"];
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/short_links/{linkId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get short link by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Short link ID */
+                    linkId: components["parameters"]["LinkId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortLinkResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update short link by ID */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Short link ID */
+                    linkId: components["parameters"]["LinkId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        description: string;
+                        /** Format: uri */
+                        long_url: string;
+                        slug: string;
+                        /** @description Idempotency key fallback (prefer using Idempotency-Key header instead) */
+                        idempotency_key?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["ShortLinkResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete short link by ID */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Short link ID */
+                    linkId: components["parameters"]["LinkId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/short_links/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get visit history by organisation ID */
+        get: {
+            parameters: {
+                query: {
+                    unit?: components["parameters"]["AnalyticsUnit"];
+                    unit_amount: components["parameters"]["AnalyticsUnitAmount"];
+                    unit_reference?: components["parameters"]["AnalyticsUnitReference"];
+                };
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitHistoryResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/short_links/{linkId}/visits": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get visit history by short link ID */
+        get: {
+            parameters: {
+                query: {
+                    unit?: components["parameters"]["AnalyticsUnit"];
+                    unit_amount: components["parameters"]["AnalyticsUnitAmount"];
+                    unit_reference?: components["parameters"]["AnalyticsUnitReference"];
+                };
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Short link ID */
+                    linkId: components["parameters"]["LinkId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["VisitHistoryResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all tasklists */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Create tasklist */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        name: string;
+                        description?: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tasklist by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update tasklist */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        name: string;
+                        description: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete tasklist */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/full": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tasklist by ID with all groups and items included */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListFullResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/groups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all groups in a tasklist */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListGroupListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Create group in a tasklist */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        name: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListGroupResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/groups/{groupId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tasklist group by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist group ID */
+                    groupId: components["parameters"]["GroupId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListGroupResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update tasklist group */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist group ID */
+                    groupId: components["parameters"]["GroupId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        name: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListGroupResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete tasklist group */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist group ID */
+                    groupId: components["parameters"]["GroupId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/groups/{groupId}/after/{afterId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reorder tasklist group */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist group ID */
+                    groupId: components["parameters"]["GroupId"];
+                    /** @description Second argument for ordering (tasklist item or group ID) */
+                    afterId: components["parameters"]["AfterId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            moved: boolean;
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/items": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get all items in a tasklist */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemListResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        put?: never;
+        /** Create item in a tasklist */
+        post: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        /** Format: uuid */
+                        group_id: string | null;
+                        text: string;
+                        description: string;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                201: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/items/{itemId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get tasklist item by ID */
+        get: {
+            parameters: {
+                query?: never;
+                header?: never;
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        /** Update tasklist item */
+        put: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                };
+                cookie?: never;
+            };
+            requestBody: {
+                content: {
+                    "application/json": {
+                        idempotency_key?: string;
+                        text: string;
+                        description: string;
+                        is_completed: boolean;
+                    };
+                };
+            };
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        post?: never;
+        /** Delete tasklist item */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["DeletedResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/items/{itemId}/after/{afterId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Reorder tasklist item */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                    /** @description Second argument for ordering (tasklist item or group ID) */
+                    afterId: components["parameters"]["AfterId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": {
+                            moved: boolean;
+                        };
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/items/{itemId}/group/{groupId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Assign tasklist item to group */
+        patch: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                    /** @description Tasklist group ID */
+                    groupId: components["parameters"]["GroupId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        trace?: never;
+    };
+    "/api/v1/orgs/{orgId}/tasklists/{listId}/items/{itemId}/group": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Ungroup tasklist item */
+        delete: {
+            parameters: {
+                query?: never;
+                header?: {
+                    /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+                    "Idempotency-Key"?: components["parameters"]["IdempotencyKey"];
+                };
+                path: {
+                    /** @description Organisation ID */
+                    orgId: components["parameters"]["OrgId"];
+                    /** @description Tasklist ID */
+                    listId: components["parameters"]["ListId"];
+                    /** @description Tasklist item ID */
+                    itemId: components["parameters"]["ItemId"];
+                };
+                cookie?: never;
+            };
+            requestBody?: never;
+            responses: {
+                /** @description Successful response */
+                200: {
+                    headers: {
+                        [name: string]: unknown;
+                    };
+                    content: {
+                        "application/json": components["schemas"]["TaskListItemResponse"];
+                    };
+                };
+                401: components["responses"]["Unauthorised"];
+                403: components["responses"]["Forbidden"];
+            };
+        };
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
-	schemas: {
-		NotFoundResponse: {
-			/** @example 404 */
-			error: number;
-			/** @example not found */
-			message: string;
-		};
-		ShortLinkResponse: {
-			/** Format: uuid */
-			id: string;
-			/** Format: uuid */
-			organisation_id: string;
-			/** Format: uuid */
-			user_id: string;
-			slug: string;
-			/** Format: uri */
-			original_url: string;
-			description: string;
-			/** Format: date-time */
-			updated_at: string;
-			/** Format: date-time */
-			created_at: string;
-		};
-	};
-	responses: {
-		/** @description The resource was not found */
-		NotFound: {
-			headers: {
-				[name: string]: unknown;
-			};
-			content: {
-				'application/json': components['schemas']['NotFoundResponse'];
-			};
-		};
-	};
-	parameters: {
-		Slug: string;
-	};
-	requestBodies: never;
-	headers: never;
-	pathItems: never;
+    schemas: {
+        HealthStatus: {
+            /** @example ok */
+            status: string;
+        };
+        BadRequestResponse: {
+            /** @example 400 */
+            error: number;
+            /** @example validation failed: reason */
+            message: string;
+        };
+        NotFoundResponse: {
+            /** @example 404 */
+            error: number;
+            /** @example not found */
+            message: string;
+        };
+        UnauthorisedResponse: {
+            /** @example 401 */
+            error: number;
+            /** @example unauthorized */
+            message: string;
+        };
+        ForbiddenResponse: {
+            /** @example 403 */
+            error: number;
+            /** @example forbidden */
+            message: string;
+        };
+        DeletedResponse: {
+            deleted: boolean;
+        };
+        ProvidersResponse: {
+            providers: string[];
+        };
+        OrganisationResponse: {
+            /** Format: uuid */
+            id: string;
+            name: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        OrganisationListResponse: {
+            organisations: components["schemas"]["OrganisationResponse"][];
+        };
+        UserResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            invite_id: string;
+            name: string;
+            /** Format: email */
+            email: string;
+            image_url: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        UserListResponse: {
+            users: components["schemas"]["UserResponse"][];
+        };
+        RoleResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organisation_id: string;
+            name: string;
+            description: string;
+            permissions: string[];
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        RoleListResponse: {
+            roles: components["schemas"]["RoleResponse"][];
+        };
+        UserRoleResponse: {
+            /** Format: uuid */
+            user_id: string;
+            /** Format: date-time */
+            assigned_at: string;
+            role: components["schemas"]["RoleResponse"];
+        };
+        UserRoleListResponse: {
+            roles: components["schemas"]["UserRoleResponse"][];
+        };
+        InviteResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organisation_id: string;
+            /** Format: uuid */
+            organisation_role_id: string;
+            /** Format: uuid */
+            author_user_id: string;
+            enabled: boolean;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        InviteWithTokenResponse: {
+            token: string;
+        } & components["schemas"]["InviteResponse"];
+        InviteListResponse: {
+            invites: components["schemas"]["InviteResponse"][];
+        };
+        SessionResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            user_id: string;
+            ip_address: string;
+            user_agent: string;
+            /** Format: date-time */
+            expires_at: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        SessionListResponse: {
+            sessions: components["schemas"]["SessionResponse"][];
+        };
+        SessionAndUserResponse: {
+            session: components["schemas"]["SessionResponse"];
+            user: components["schemas"]["UserResponse"];
+        };
+        AccountResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            user_id: string;
+            provider: string;
+            account_id: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            access_token_expires_at: string;
+            /** Format: date-time */
+            refresh_token_expires_at: string | null;
+        };
+        AccountListResponse: {
+            accounts: components["schemas"]["AccountResponse"][];
+        };
+        ApiKeyResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            user_id: string;
+            description: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        ApiKeyListResponse: {
+            keys: components["schemas"]["ApiKeyResponse"][];
+        };
+        ApiKeyWithCredentialsResponse: components["schemas"]["ApiKeyResponse"] & {
+            secret: string;
+        };
+        ShortLinkResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organisation_id: string;
+            /** Format: uuid */
+            user_id: string;
+            slug: string;
+            /** Format: uri */
+            original_url: string;
+            description: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        ShortLinkListResponse: {
+            links: components["schemas"]["ShortLinkResponse"][];
+        };
+        VisitHistoryResponseRow: {
+            visits: number;
+            /** Format: date-time */
+            date: string;
+        };
+        VisitHistoryResponse: {
+            visits: components["schemas"]["VisitHistoryResponseRow"][];
+            unit: string;
+            units: number;
+            /** Format: date-time */
+            unit_reference: string;
+        };
+        TaskListResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            organisation_id: string;
+            /** Format: uuid */
+            author_user_id: string;
+            name: string;
+            description: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        TaskListListResponse: {
+            lists: components["schemas"]["TaskListResponse"][];
+        };
+        TaskListFullResponse: components["schemas"]["TaskListResponse"] & {
+            groups: components["schemas"]["TaskListGroupWithItemsResponse"][];
+            ungrouped_items: components["schemas"]["TaskListItemResponse"][];
+        };
+        TaskListGroupResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            list_id: string;
+            name: string;
+            /** Format: date-time */
+            updated_at: string;
+            /** Format: date-time */
+            created_at: string;
+        };
+        TaskListGroupWithItemsResponse: components["schemas"]["TaskListGroupResponse"] & {
+            items: components["schemas"]["TaskListItemResponse"][];
+        };
+        TaskListGroupListResponse: {
+            groups: components["schemas"]["TaskListGroupResponse"][];
+        };
+        TaskListItemResponse: {
+            /** Format: uuid */
+            id: string;
+            /** Format: uuid */
+            author_user_id: string;
+            /** Format: uuid */
+            list_id: string;
+            text: string;
+            description: string;
+            /** Format: date-time */
+            created_at: string;
+            /** Format: date-time */
+            updated_at: string;
+        };
+        TaskListItemListResponse: {
+            items: components["schemas"]["TaskListItemResponse"][];
+        };
+    };
+    responses: {
+        /** @description The request body was malformed */
+        BadRequest: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["BadRequestResponse"];
+            };
+        };
+        /** @description The resource was not found */
+        NotFound: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["NotFoundResponse"];
+            };
+        };
+        /** @description The request did not contain required credentials */
+        Unauthorised: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["UnauthorisedResponse"];
+            };
+        };
+        /** @description The user was not authorised to perform the action */
+        Forbidden: {
+            headers: {
+                [name: string]: unknown;
+            };
+            content: {
+                "application/json": components["schemas"]["ForbiddenResponse"];
+            };
+        };
+    };
+    parameters: {
+        Provider: string;
+        /** @description Organisation ID */
+        OrgId: string;
+        /** @description User ID */
+        UserId: string;
+        /** @description Role ID */
+        RoleId: string;
+        /** @description Session ID */
+        SessionId: string;
+        /** @description Account ID */
+        AccountId: string;
+        /** @description API Key ID */
+        KeyId: string;
+        /** @description Short link ID */
+        LinkId: string;
+        /** @description Invite ID */
+        InviteId: string;
+        /** @description Tasklist ID */
+        ListId: string;
+        /** @description Tasklist group ID */
+        GroupId: string;
+        /** @description Tasklist item ID */
+        ItemId: string;
+        /** @description Second argument for ordering (tasklist item or group ID) */
+        AfterId: string;
+        /** @description Short link slug */
+        Slug: string;
+        /** @description Unique key that makes this request safe to retry. Repeating the request with the same key replays the original response instead of executing again. */
+        IdempotencyKey: string;
+        AnalyticsUnit: "minute" | "hour" | "day" | "month";
+        AnalyticsUnitAmount: number;
+        AnalyticsUnitReference: string;
+    };
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
 }
 export type $defs = Record<string, never>;
 export type operations = Record<string, never>;
